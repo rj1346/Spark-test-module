@@ -1,0 +1,2 @@
+Amazon S3 allows to store and retrieve data. It is commonly used for data archiving, backups, and content storage.
+S3 is often used as a data lake for storing data. It integrates well with other AWS services like Amazon Athena and AWS Glue for data processing and analysis.
