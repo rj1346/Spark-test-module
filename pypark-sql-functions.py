@@ -137,8 +137,8 @@ window_spec = Window.partitionBy(col("subject")).orderBy(col("score"))
 df_windowed = df.withColumn("row_number", row_number().over(window_spec)) \
                 .withColumn("rank", rank().over(window_spec)) \
                 .withColumn("dense_rank", dense_rank().over(window_spec)) \
-                .withColumn("lag_score", lag("score").over(window_spec)) \
-                .withColumn("lead_score", lead("score").over(window_spec))
+                .withColumn("lag_score", coalesce(lag("score").over(window_spec), lit(0))) \
+                .withColumn("lead_score", coalesce(lead("score").over(window_spec), lit(0)))
 
 # Show the DataFrame with window function results
 df_windowed.show()
